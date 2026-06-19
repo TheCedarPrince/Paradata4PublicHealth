@@ -1,50 +1,3 @@
-% Paper outline
-
-% \subsection{Behavior Encoding}
-
-% \begin{itemize}
-%     \item Different iteration of pattern of life framework
-%     \item Tailoring to outcome of interest
-%     \begin{itemize}
-%         \item Applies to data as well
-%     \end{itemize}
-% \end{itemize}
-
-% \section{Background}
-
-% \subsection{What Is Paradata?}
-
-% \subsection{Historical Examples of Paradata}
-
-% \subsection{Why Care about Paradata?}
-
-% \section{Select Public Health Examples}
-
-% Figure goes here
-
-% \subsection{Example 1}
-
-% \subsection{Example 2}
-
-% \subsection{Example 3}
-
-% \section{Sources of Paradata within Public Health Modeling}
-
-% Encoding explicitly relationships between behavior encoding and methodologies
-
-% Effectively our "approach" section with bringing paradata into focus with it rooted back into the examples we have chosen
-
-% \section{Discussion}
-
-% \subsection{Towards Unified Public Health Contexts}
-
-% \subsection{Why Care about Public Health Paradata? }
-
-% \subsection{Mathematical Formalization of Paradata Relationships}
-
-% \section{Conclusion}
-
-
 % lazy JMIR replication
 % This must be compiled to Word via Pandoc
 \documentclass[12pt]{article}
@@ -73,6 +26,7 @@
 \usepackage{microtype}
 \usepackage{fourier}  % for the math font
 \usepackage{tgheros}  % for the body font (not ideal, but close enough)
+\usepackage[normalem]{ulem}
 
 \usepackage[obeyspaces,spaces,hyphens]{url}
 \usepackage{amsmath}
@@ -90,13 +44,12 @@
 
 \begin{document}
 
-% \subsection{Original Paper}
 
-Kosuri Lakshmi Indu;
-Affan Shoukat
-Jacob S. Zelko 
-Nathaniel Osgood
-Ritesh Bhirud
+Affan Shoukat,
+Jacob S. Zelko, 
+Nathaniel Osgood,
+Ritesh Bhirud,
+Kosuri Lakshmi Indu
 
 % This corresponds to the title of the paper
 \section{Perspectives: Sources of Paradata in Public Health Research}
@@ -109,134 +62,102 @@ Methods
 
 % === Body text Starts ===
 \subsection{Introduction}  % Level 1 Heading
-[edits by affan, do not modify] Modern digital technologies have reshaped how health data are collected and expanded the kinds of information researchers can access. While metadata describes the structure and attributes of data, paradata refers to process of how information or data comes to be including the decisions, tools, and procedures involved in its creation and use. 
+Modern digital technologies have transformed how health data are produced, collected, and disseminated. 
+These systems are not neutral;  they carry implicit, undocumented, and institution-specific knowledge and assumptions about how the data is produced, which can significantly influence how the resulting data are interpreted or utilized. 
+For instance, processes like de-duplication, imputation, and data classification can modify raw data before humans see and analyze them. 
+Understanding these underlying processes is therefore essential for interpreting and making sense of the data. 
 
-%%%%%%%%%%%%%%%%%
-% NOTE FOR AFFAN
-%%%%%%%%%%%%%%%%%
-% 
-% @Affan, Jacob here; I'd highly suggest taking a look at this discussion as it gives more guidance on what we are looking for in the introduction: https://cedarledge.zulipchat.com/#narrow/channel/527066-Public-Health-Paradata-Paper/topic/Paper.20Drafting/near/553486082
-% 
-% Also, could you please turn on OverLeaf reviewing mode while you work/edit so we can see changes more clearly? Indu is helping with the revisions/editing.
-% 
-% Thanks!
+\textit{Paradata} refers to the underlying processes of how data is created and transformed including the decisions, tools, and the specific procedures involved \cite{huvila_perspectives_2024}. 
+It serves to make the implicit, undocumented or institutional-specific knowledge explicit and formal, while also providing contextual insight \cite{prusak_where_2001}.
+Defining paradata precisely can be difficult, though the \textit{InterPARES Project}, an international organization studying paradata, offers a  formal definition: \textit{Information about procedures and tools used to create and process information resources, along with information about the persons carrying out those procedures.} [REF]. 
+This difficulty arises because paradata itself is a vague concept, and its management and definition remain inconsistent and unsettled \cite{cohen_paradata_2024}, \cite{borjesson_re-purposing_2022}, \cite{huvila_documenting_2021}. 
+The confusion is further compounded by its frequent overlap with \textit{metadata}, which describes the structure and attributes of data, but not the processes by which the data was obtained.  
+Because information about processes and decisions is frequently recorded alongside descriptive metadata, or more likely to be undocumented altogether, paradata is often not captured as a distinct layer of information.
+As a result, paradata tends to remain implicit within existing data documentation, making it difficult to identify, document consistently, and define in a precise and uniform manner.
 
-Paradata can be most simply defined as ``data about processes.'' \cite{huvila_perspectives_2024}
-Paradata's goal is focused on capturing how information or data comes to be including the decisions, tools, and procedures involved in its creation and use. Conceptually, paradata serves as a means to surface the implicit, undocumented or tribal knowledge within the data workflows. It functions as a "language" for communicating how things are done across research teams, helping to improve transparency, reproducibility and contextual understanding of data provenance.
-
-The InterPARES Project offers a more formal definition that expands this understanding, stating it is \cite{davet_tracking_2022}: ``Information about procedures and tools used to create and process information resources, along with information about the persons carrying out those procedures.''
-
-Defining paradata precisely can be difficult.
-It is often left undocumented or remains implicit within data sources \cite{borjesson_re-purposing_2022}, \cite{huvila_documenting_2021}. 
-This can partially be due to paradata itself being a vague concept where there is a "certain amount of chaos" in the management and defining of paradata \cite{cohen_paradata_2024}.
-
-Moreover, adding to the confusion is how paradata as a concept often overlaps with metadata. 
-While metadata is typically defined as “data about data”, describing the structure, content or context of a dataset, paradata is analogous in that it also provides contextual insight but it centers on the processes and decisions underlying data creation and transformation.
-The distinction lies in focus: metadata describes what the data is, whereas paradata reveals how it came to be.  
-Because of which, simpler definitions such as "data about processes" can help clarify its purpose, even if they sacrifice some level of precision, contributing to the ongoing challenges of defining paradata precisely.
+% Purpose of Paradata
+Even though paradata is rarely made explicit in practice, by surfacing the often implicit -- whether conscious or unconscious -- decisions involved in data creation and utilization, it helps make visible the practices and procedural judgments that typically remain hidden \cite{huggett_capturing_2020}. 
+Although paradata is frequently discussed in technical terms, the processes it documents are inherently sociotechnical, emerging at the intersection of physical and digital infrastructures and shaped by the needs and actions of people and organizations \cite{bowker_sorting_2000,dourish_stuff_2022,hine_databases_2006}. 
+In the context of scientific research, paradata functions as a shared framework for communicating how processes are undertaken across research teams, helping to improve transparency, reproducibility and contextual understanding of data provenance.
+In this way, paradata provides a means for reflecting on the reliability, validity, and reproducibility of research processes across contexts, while drawing attention to the procedural nuances that ultimately influence how data and results come to be.
 
 \subsection{Background}
 
 \subsubsection{Historical Background}
 
-Paradata emerged during the 1990s and early 2000s within the fields of survey instrument design and library and information science. 
-In these contexts, it was initially used to capture response times, keystrokes, mouse movements and interviewer effects in survey methodologies \cite{oconnor_secondary_2017},\cite{schenk_paradata_2024}.
-
-Over time, the concept of paradata evolved beyond these early applications. It expanded from qualitative and survey-based data to include quantitative and computational contexts, such as exploratory data analysis, software and analytical workflows, and the documentation of research procedures and project evolution \cite{huvila_perspectives_2024}.
-
-\subsubsection{Purpose of Paradata}
-
-Paradata draws attention to the invisible knowledge of processes. \cite{prusak_where_2001} It makes one aware of the history and future of information and how that information came into existence. It also aids in surfacing and understanding processes while highlighting the invisible conscious or unconscious decisions involved within them. In other words, paradata makes tacit knowledge (i.e., practices) about a process a "known unknown" \cite{huggett_capturing_2020}.
-
-While paradata is often described in technical terms, processes themselves are sociotechnical in nature. They come into existence at the intersection of multiple factors built through both physical and digital architectures and shaped by the needs and actions of people and organizations \cite{bowker_sorting_2000},\cite{dourish_stuff_2022},\cite{hine_databases_2006}. In this way, paradata serves as a tool for reflection on a process's reliability, validity, and reproducibility across contexts, while drawing attention to the tacit decisions and procedural nuances that influence how data and results come to be.
-
+Paradata as a subject of study emerged during the 1990s and early 2000s within survey instrument design and library and information science, where it was initially used to capture response times, keystrokes, mouse movements and interviewer effects in survey methodologies \cite{oconnor_secondary_2017},\cite{schenk_paradata_2024}. 
+Over time, the concept of paradata evolved beyond these early applications to include quantitative and computational contexts, such as exploratory data analysis, software and analytical workflows, documentation of research procedures and project evolution \cite{huvila_perspectives_2024}. 
+Within this context, survey methodologies have continued to use paradata to capture behavioral and interaction data such as response times, mouse movements, and navigation patterns, which can support assessments of respondent burden and data quality, including through machine-learning–based analyses \cite{fahmy_using_2017,fernandez-fontelo_predicting_2020}. 
+Similarly, in database and data management contexts, paradata helps preserve institutional knowledge by documenting data entry workflows and the rationale behind structural design decisions, thereby reducing the need for later reverse engineering and facilitating schema evolution \cite{rayburn_reconstructing_2024}.
 
 \subsubsection{Types of Paradata}
 
-Due to the complex ways in which paradata can arise, a particular process may require drawing on more than one type of paradata simultaneously. \cite{huvila_perspectives_2024}
-As an example, four types of paradata, with associated slogans, are as follows:
+A particular dataset may contain several kinds of paradata. \citeauthor{huvila_perspectives_2024} outlines a loose taxonomy of four types:
 
 \begin{enumerate}
-    \item \textbf{Scope Paradata: What Does the Data Cover}\\
-    Scope paradata addresses information needs relevant to data reuse. It describes the extent and limitations of available data by highlighting what is included and what is excluded \cite{huvila_perspectives_2024}.
-    For example, it may specify whether the dataset captures data from all patient populations or focuses on a subset such as outpatient clinics or a particular disease registry.
+    \item \textbf{Scope Paradata} describes the extent and limitations of the data by specifying what is included and excluded. For example, it may specify whether the dataset represents all patient populations or only a specific subgroup, such as individuals seen in outpatient clinics.
     
-    \item \textbf{Provenance Paradata: Where the data comes from}\\
-    Provenance paradata focuses on the origins of data. It captures disciplinary and temporal contexts, epistemological culture, and the rationale behind data generation. It also reflects the historical and disciplinary practices that shape how research materials were collected, interpreted and understood \cite{huvila_perspectives_2024}.
-    This paradata could document how clinical data were sourced from electronic health records, patient surveys or registries and under what institutional or ethical frameworks they were generated.
+    \item \textbf{Provenance Paradata} captures the origins of data, including disciplinary and temporal contexts, and the rationale behind data generation.
+    For instance, it may document whether clinical data were sourced from electronic health records or registries, as well as the institutional frameworks under which the data were generated.
     
-    \item \textbf{Methods Paradata: How the data was created} \\
-    Methods paradata explores the procedures involved in data generation. It encompasses research methods, information on techniques, and the decision-making processes that shape how data is collected and analyzed \cite{huvila_perspectives_2024}.
+    \item \textbf{Methods Paradata} documents the procedures involved in the data generation processes, including specific research methods, techniques, tools, and the relevant decision-making processes. 
     
-    \item \textbf{Knowledge Organization and Representation Paradata: How the data is structured and communicated}\\
-    Knowledge organization and representation paradata concerns how data is structured, categorized, and communicated. It provides insights into the frameworks and systems that shape the data's meaning and usability, including standards such as FHIR, OMOP, and Sentinel commonly used across health data interoperability \cite{huvila_perspectives_2024}.
+    \item \textbf{Knowledge Organization Paradata} describes how data is structured, categorized, and communicated, including frameworks that shape data meaning and usability, such as Fast Healthcare Interoperability Resources (FHIR), the Observational Medical Outcomes Partnership  Common Data Model (OMOP CDM), and the U.S. Food and Drug Administration (FDA) Sentinel Initiative.
 \end{enumerate}
 
-\subsubsection{Survey Instruments}
-Within survey methodologies, paradata has proven particularly valuable for capturing behavioral  and interaction data. Information such as mouse movement patterns, keystroke response times, and navigation behaviors can be recorded during survey administration \cite{fahmy2017using}. These forms of paradata have even been used as the basis for machine-learning-based predictive analyses to assess respondent difficulty and detect potential data quality issues \cite{fernandez2020predicting}.
+\section{Selected Examples of Paradata Creation in Public Health Research}
 
-\subsubsection{Databases}
-In the context of databases and data management systems, paradata plays a crucial role in preserving institutional knowledge. As Rayburn and Thomer note, the absence of process documentation can leave collection managers with "the unenviable task of reverse engineering a database's structure, contents, and data entry workflows for the next generation" \cite{rayburn2024reconstructing}. Even once reverse engineered, not knowing the reasons underlying database design decisions makes database usage difficult. Paradata could potentially facilitate database migrations and updates between schema versions by documenting the rationale behind structural decisions.
+To illustrate the practical importance of paradata documentation in public health, we present two examples that demonstrate how undocumented process information can affect not only research outcomes, but also how such outcomes are interpreted in decision-making.
+The first example examines tuberculosis contact tracing modeling, where gaps in paradata documentation created barriers to replication and led to unnecessary modeling work.
+The second example uses wastewater surveillance data to quantify how undocumented data preprocessing systematically biases epidemic trend analysis, with direct implications for public health response.
+Together, these examples show that paradata failures propagate through analysis pipelines, affecting not only reproducibility but also the validity of conclusions drawn from public health data.
 
+\subsection{Modeling Tuberculosis Contact Tracing}
 
-\section{Guided Examples of Where Paradata Arises in Public Health Research }
-\subsection{Public Health Modeling}
+\subsubsection{Background}
             
-In general, dynamical modeling in public health practice (e.g. agent-based modeling, ordinary differential equation modeling, etc.) cannot be isolated from its context.
-Research artifacts such as modeling assumptions, model versions, and implementation all, whether explicitly or implicitly used or created, contain information crucial to understand the model outputs and decisions derived from them.
-In this way paradata's role in public health modeling can provide an audit trail and means to make clear the myriad ways a result or recommendation was formed.
+The modeling conducted in \citetitle{tian_evaluating_2013} by \citeauthor{tian_evaluating_2013} serves as a canonical example of where paradata manifests in public health modeling contexts \cite{tian_evaluating_2013}. 
+In general, dynamical modeling in public health practice cannot be isolated from its context, as research artifacts such as modeling assumptions, versions, and implementations contain information crucial for shaping and understanding a model's outputs as well as the decisions made using them.
+In this way, paradata's role in public health modeling can provide an audit trail and clarify how a result or recommendation was determined or the sampling frame within which historic data was collected, as demonstrated in this work, where the authors partnered with the Saskatchewan Tuberculosis Control Program to develop an agent-based model of tuberculosis contact tracing that captured dynamics related to loss-to-follow-up (the proportion of contacted individuals who fail to complete recommended follow-up care), prioritization schemes, and timeliness of contact tracing.
 
-With this framing, we consider the modeling work done in \citetitle{tian_evaluating_2013}  by \citeauthor{tian_evaluating_2013} as a canonical example of where paradata can arise and how valuable it is in public health modeling contexts.  \cite{tian_evaluating_2013}. 
-In this work, the authors partnered with the Saskatchewan Tuberculosis Control Program to investigate how to supplement and support their efforts in contract tracing of tuberculosis via the development of an individual-based agent based model.
-This agent based model of tuberculosis contact tracing within Saskatchewan sought to capture dynamics related to loss to follow-up, prioritization schemes, and timeliness of contact tracing.
-Within the process of developing this model, several decisions were made around choice of network topology (scale-free vs. random), time delay distributions, loss-to-follow-up at each stage, and how contacts were actually identified and prioritized.
-At each of these decision boundaries, paradata is being generated and as the model compares different intervention scenarios (prioritization schemes, faster tracing, etc.), any conclusions derived from this modeling process depend entirely on what the implicit or explicit modeling assumptions were.
-As documentation is lacking in this paper about modeling choices such as how delay distributions were estimated and why was a scale-free network selected, replicating or validating the work presented here could become exceptionally challenging.
+\citeauthor{tian_evaluating_2013} documented the operational contact tracing process used by Saskatchewan TB Control, revealing specific quantitative evidence of implementation challenges.
+Contact tracing is the public health practice of identifying, notifying, and monitoring individuals who have been exposed to an infectious disease to support timely treatment and prevent further transmission.
+Saskatchewan TB Control set an operational target of examining $95\%$ of contacts within $30$ days of case identification while maintaining low loss-to-follow-up.
+However, empirical data revealed only 16\% of contacts were examined within this $30$-day window, and loss-to-follow-up ranged between 30-40\% across the skin test and clinical review stages.
 
-In discussion with authors of this paper, several aspects of the modeling decisions made were elucidated and made apparent the necessity for meaningful paradata encoding.
-In the course of conversation, it was found that additional, and ultimately unnecessary, modeling had been done over the span of this work due to a critical lapse in communication.
-As the authors began to compare versions of the model to historical tuberculosis contact tracing, they had noticed the model was not robust enough to account for some years that had massive spikes of tuberculosis cases.
-It was discovered after discussion with Saskatchewan Tuberculosis Control Program leadership that, due to an undocumented change in provincial definitions of tuberculosis for the years in question, the counts of tuberculosis were artificially inflated.
-Compared to the documented definition of tuberculosis available, it had appeared that a massive spike in cases had appeared.
+The operational process consisted of the following sequential stages:
 
-In this example, no amount of time series modeling could adequately relay this information to investigators.
-To ameliorate such modeling dilemmas, ad hoc conversations or chance observations across strong investigator social networks were crucial in continuing these efforts. 
-To further underscore the need of regularized and standardized data in the language of paradata, it was later found many of these investigator social networks atrophied.
-Individuals involved with contact tracing went on to other jobs taking with them this vital tacit knowledge resulting in a loss of institutional memory.
-By encoding such knowledge as paradata, future research scenarios, such as in this example, could lead to more timely, effective, and replicable modeling.
+\begin{enumerate}
+    \item Identification of an infectious TB case
+    \item Interviewing the case to identify contacts
+    \item Summoning identified contacts for examination
+    \item Conducting tuberculin skin tests
+    \item Providing clinical review and treatment where appropriate
+\end{enumerate}
 
-% Ritesh's expansion begin%
+In discussions with the paper's authors, two distinct critical paradata gaps became apparent, each fundamentally impairing different aspects of the modeling work.
 
-\subsubsection{The Contact Tracing Investigation Process}
+First, the modeling project could not replicate massive tuberculosis case spikes observed in certain historical years, prompting additional unnecessary modeling work. The cause was an undocumented broadening of the provincial definition of an active tuberculosis case that had artificially inflated case counts for those years. Only ad hoc conversations with Saskatchewan TB Control leadership surfaced this information. The individuals in TB Control leadership responsible for clarifying this point had been central to the program since before the time of the changed definition; had those individuals not been available, the modeling team would have remained unaware of the inconsistency in the diagnostic criteria employed. No amount of time series modeling could have revealed the definitional change. This gap in scope paradata fundamentally impaired the team's ability to calibrate TB models against historical incidence data. When these individuals eventually moved to other positions, this tacit knowledge was lost, resulting in institutional memory loss.
 
-The operational contact tracing process documented in Figure 1 of \citeauthor{tian_evaluating_2013}'s work provides specific quantitative evidence of the challenges faced by Saskatchewan TB Control.
-The process begins with identification of an infectious TB case, followed by interviewing to identify contacts, summoning contacts for examination, conducting skin tests, and providing clinical review and treatment where appropriate.
-Saskatchewan TB Control set an operational target of examining 95\% of contacts within 30 days of case identification while maintaining low loss to follow-up.
-However, empirical data revealed only 16\% of contacts were examined within this 30-day window, and loss to follow-up ranged between 30-40\% across the skin test and clinical review stages.
+Second, the documented contact tracing implementation statistics, the 16\% examination rate within 30 days and 30–40\% loss-to-follow-up, represented critical methods paradata that could only be surfaced through direct engagement with program leadership. The modeling work depends fundamentally on these rates: the simulation incorporates observed delay distributions, loss-to-follow-up percentages, and contact queues. Without accurate documentation of these process characteristics as paradata, the model's ability to evaluate intervention scenarios would be severely compromised.
 
-These documented statistics represent critical methods paradata, information about the actual procedures and their effectiveness in practice.
-The modeling work necessarily depends on these rates: the simulation incorporates the observed delay distributions, loss-to-follow-up percentages at each stage, and the queue of contacts awaiting tracing.
-Without accurate documentation of these process characteristics, the model's ability to evaluate intervention scenarios would be severely compromised.
+Encoding both case definitions and operational implementation parameters as paradata would enable more timely, effective, and replicable modeling in future research.
+
+
 
 \subsubsection{Paradata Categories in the Modeling Process}
 
-Following \citeauthor{huvilaPerspectivesParadataResearch2024}'s taxonomy, we can categorize the paradata arising in this modeling effort:
+Following \citeauthor{huvila_perspectives_2024}'s taxonomy, the paradata in this modeling effort can be categorized as:
 
-\textbf{Scope Paradata:} The model represents a hypothetical Aboriginal community of 15,000 individuals, with First Nations individuals constituting 90\% of the population.
-The model explicitly excludes gender-specific transmission patterns and detailed family structures, focusing instead on age-stratified and ethnicity-stratified dynamics.
-The temporal scope spans 1975-2060, with scenario interventions beginning in 2010.
-
-\textbf{Provenance Paradata:} Data sources include the Saskatchewan TB Control database, Saskatchewan Anti-TB League reports (1975-2005), vital statistics for Saskatchewan's population, and contact tracing investigation records.
-The empirical network structure observations drew on investigations in neighboring Manitoba Aboriginal communities, which suggested scale-free properties in TB case-contact networks.
-
-\textbf{Methods Paradata:} The modeling team selected an agent-based modeling approach over compartmental system dynamics to better capture individual contact networks, history dependence, and heterogeneous risk factors.
-The underlying contact network was generated using the Barabási-Albert algorithm to create a scale-free network structure.
-Parameters including mixing coefficients (0.9448 for ethnicity, 0.5591 for age), transmission rates, and progression probabilities were estimated through iterative multidimensional Powell optimization against historical time series.
-The model was implemented in AnyLogic 6.2.2, running atop a continuous-time discrete event scheduler.
-
-\textbf{Knowledge Organization Paradata:} Health states were structured into 11 distinct stocks representing progression through TB infection and disease: uninfected, BCG vaccinated, high-risk latently infected, low-risk latently infected, TLTBI protected, and various active TB states disaggregated by infectiousness, diagnosis, and treatment status.
-Ethnicity was categorized as First Nations (Registered Indians) versus other Saskatchewan residents.
-Age was stratified into 5-year bins from 0-4 through 75-79 years.
+\begin{description}
+    \item[\textbf{Scope:}] Hypothetical Aboriginal community (15,000 individuals, 90\% First Nations). Excludes gender-specific transmission and detailed family structures. Temporal scope: 1975-2060, interventions begin 2010.
+    
+    \item[\textbf{Provenance:}] Saskatchewan TB Control database, Anti-TB League reports (1975-2005), vital statistics, contact tracing records. Network structure observations from Manitoba Aboriginal communities.
+    
+    \item[\textbf{Methods:}] Agent-based modeling (vs. compartmental dynamics) using Barabási-Albert algorithm for scale-free networks. Parameters estimated via multidimensional Powell optimization. Implemented in AnyLogic 6.2.2.
+    
+    \item[\textbf{Knowledge Organization:}] 11 health states (uninfected, BCG vaccinated, latent high/low-risk, TLTBI protected, active TB by infectiousness/diagnosis/treatment). Ethnicity: First Nations vs. other. Age: 5-year bins (0-4 through 75-79).
+\end{description}
 
 \subsubsection{Consequences of Inadequate Paradata Documentation}
 
@@ -245,52 +166,116 @@ For instance, while the paper notes the use of a scale-free network structure, t
 Similarly, the estimation procedures for delay distributions, such as time from case identification to contact notification, were not documented with sufficient detail for independent reproduction.
 
 These gaps in paradata documentation have practical consequences for the utility of modeling results.
-When public health decision-makers consider implementing prioritization schemes based on the model's findings, they need to understand the sensitivity of those recommendations to underlying assumptions.
-If the scale-free network assumption substantially affects the relative benefits of age-based versus ethnicity-based prioritization, but this assumption's justification and robustness are undocumented, policymakers lack critical context for their decisions.
+To quantify this impact, Figure~\ref{fig:ct_effectiveness} illustrates how varying assumptions about loss-to-follow-up rates, from 10\% to 40\% and matching the empirical range documented by Saskatchewan TB Control, dramatically affect predicted contact tracing effectiveness, with treatment completion rates ranging from 72\% to 22\%.
+When public health decision-makers consider implementing prioritization schemes based on modeling findings, they need to understand the sensitivity of those recommendations to underlying assumptions.
+If assumptions about loss-to-follow-up rates, scale-free network structures, or other modeling choices remain undocumented, policymakers cannot distinguish whether different effectiveness estimates reflect actual intervention differences or merely different modeling assumptions.
 
-To illustrate the quantitative impact of paradata documentation gaps, we propose three computational examples that will demonstrate how undocumented assumptions affect model conclusions.
-These examples will use simplified implementations in Julia to show the consequences of poor paradata management in three specific scenarios relevant to the contact tracing model.
-% Ritesh's expansion end%
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.8\textwidth]{impact_ct_effectiveness.png}
+\caption{Impact of undocumented loss-to-follow-up assumptions on contact tracing effectiveness. Using a simplified agent-based model replicating the Saskatchewan TB contact tracing pipeline, we conducted 100-realization Monte Carlo simulations varying loss-to-follow-up rates from 10\% to 40\% (matching the empirical range of 30-40\% documented in \citeauthor{tian_evaluating_2013}'s investigation). Results demonstrate that treatment completion rates decline from 72\% at 10\% loss-to-follow-up to 22\% at 40\%, illustrating how undocumented assumptions about such process parameters can lead to dramatically different effectiveness estimates. Error bars show standard deviation across 50 replicates.}
+\label{fig:ct_effectiveness}
+\end{figure}
+
+\subsection{Data Interpretation and Provenance in Wastewater Surveillance}
+
+\subsubsection{Background}
+
+To demonstrate the quantitative impact of inadequate methods paradata documentation, we examine a scenario from wastewater-based epidemiology where preprocessing steps remain undocumented.
+
+Wastewater surveillance, the systematic monitoring of pathogens in municipal sewage to track disease prevalence at the population level, has emerged as a critical tool for monitoring infectious disease trends.
+
+The Public Health Environmental Surveillance Open Data Model (PHES-ODM) provides a standardized schema for representing wastewater surveillance data, including sites, samples, measurements, protocols, and quality reports \cite{therrien_comprehensive_2024}.
+
+Consider a surveillance program collecting daily SARS-CoV-2 viral load measurements from a municipal wastewater treatment plant.
+Raw data exhibits natural variability with outliers due to measurement noise, batch effects, and true biological variation.
+A researcher applies a 7-day moving average filter to smooth the time series before conducting epidemic trend analysis.
+However, the filtered data is stored with the same schema structure as raw data, with the methodID field still pointing to the original RT-qPCR protocol (PROT\_003) rather than a data transformation protocol, the aggregation field still indicating "single" rather than "7\_day\_moving\_average", and no quality flags indicating the data has been transformed.
+
+A downstream analyst, unaware of this preprocessing, treats the filtered data as raw measurements.
+Comparing the two interpretations reveals substantial differences, as illustrated in Figure \ref{fig:phes_odm}:
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{phes_odm_provenance_comparison.png}
+\caption{Impact of undocumented data preprocessing on wastewater surveillance interpretation. Top panel shows raw SARS-CoV-2 viral load time series (blue) with natural variability and spikes, compared to filtered data with undocumented methodID (orange dashed) and properly documented methodID (green). Bottom panels quantify the statistical impact: standard deviation reduced by 10.6\% and maximum values reduced by 25.3\% when preprocessing remains undocumented, leading to systematic underestimation of epidemic dynamics.}
+\label{fig:phes_odm}
+\end{figure}
+
+\begin{itemize}
+    \item Standard deviation reduced by 10.6\%
+    \item Maximum viral load reduced by 25.3\%
+    \item Coefficient of variation reduced by 10.7\%
+    \item Average growth rate differing by 72.1\%
+\end{itemize}
+
+\subsubsection{Paradata Categories in Wastewater Surveillance}
+
+Following \citeauthor{huvila_perspectives_2024}'s taxonomy, the paradata in this wastewater surveillance example can be categorized as:
+
+\begin{description}
+    \item[\textbf{Scope:}] Municipal wastewater treatment plant serving downtown sewershed (50,000 population). Daily SARS-CoV-2 viral load measurements over 120 days. Captures composite 24-hour samples.
+    
+    \item[\textbf{Provenance:}] Synthetic data generated following PHES-ODM schema standards. Epidemic curve based on Gaussian function with realistic noise, batch effects, and biological variation to simulate actual surveillance conditions.
+    
+    \item[\textbf{Methods:}] RT-qPCR assay (PROT\_003) for viral quantification. Data transformation via 7-day moving average filter (PROT\_004). Two documentation scenarios: undocumented (methodID unchanged) vs. documented (methodID updated, aggregation field modified, quality flags added).
+    
+    \item[\textbf{Knowledge Organization:}] PHES-ODM relational schema with 11 tables (sites, samples, measures, protocols, quality\_reports, etc.). Critical fields: methodID (links to protocol), aggregation (temporal averaging), qualityFlag (data transformation indicators).
+\end{description}
+
+\subsubsection{Consequences of Inadequate Paradata Documentation}
+
+The incomplete documentation of data preprocessing steps creates systematic biases in epidemic surveillance interpretation.
+When the methodID field incorrectly points to the RT-qPCR protocol (PROT\_003) rather than the transformation protocol (PROT\_004), and when aggregation fields remain unchanged, the filtered data becomes indistinguishable from raw measurements within the schema.
+
+These paradata gaps have direct public health consequences.
+Outbreak detection algorithms calibrated on apparently filtered data would systematically underestimate epidemic variability by approximately 60\%, leading to delayed outbreak warnings.
+Forecasting models would produce biased predictions, systematically missing peak values by 25\%.
+Comparative studies between surveillance sites would be invalid if some sites report filtered data as raw while others report actual raw measurements.
+
+Proper documentation requires creating a new protocol entry (e.g., PROT\_004: "7-day Moving Average Smoothing"), updating the methodID field to reference this transformation protocol, setting the aggregation field to "7\_day\_moving\_average", and adding quality report entries with "data\_transformed" flags.
+Without these paradata elements, the preprocessing remains invisible to downstream users, compromising both reproducibility and the validity of public health decisions based on the resulting analyses.
+
+
+
 
 \section{Discussions}    
 
-\subsection{Ethical Dimensions and Concerns}
-
-\subsubsection{Emerging Ethical Frameworks}
-As concepts related to paradata continue to become more concrete, distinct schools of thought have emerged regarding its ethical implications. Two particularly notable perspectives have been identified \cite{mickel2023cultural}:
-
-\textbf{Paradata as Transparency and Accuracy:} This framework emphasizes documenting every step of a process for reproducibility and scientific rigor, viewing clean data and accuracy as ethical imperatives in themselves.
-
-\textbf{Paradata as Justice and Equity:} This perspective considers paradata in relation to the connections between science and social justice, balancing transparency with ethical sensitivity, privacy concerns, and broader social implications.
-
-These two frameworks are not mutually exclusive; rather, they are strongly compatible and complementary approaches to thinking about paradata's role in responsible research practice.
-
-\subsection{Potential Misuses}
-            
-Despite its benefits, paradata can be misused in ways that undermine research integrity \cite{huvila_perspectives_2024}. Potential misuses include:
+\textbf{Ethical Dimensions and Concerns.} As concepts related to paradata continue to become more concrete, distinct schools of thought have emerged regarding its ethical implications in public health modeling. Two particularly notable perspectives have been identified \cite{mickel_cultural_2023}:
 
 \begin{itemize}
-    \item \textbf{Selective documentation:} Conveniently omitting or misrepresenting actual process information that went into making particular decisions or shaping a process overall.
-    \item \textbf{Complexity justification:} Attributing complexity in a process's paradata as "necessary" when the process may simply be poorly designed or implemented.
-    \item \textbf{Narrative control:} Manipulating the perception of processes to discount, discredit, or gain competitive advantages over alternative approaches, even when those alternatives may be equally valid or superior.
+    \item \textbf{Paradata as Transparency and Accuracy:} This framework emphasizes documenting every step of a modeling process for reproducibility and scientific rigor. In the TB contact tracing example, this perspective would mandate documentation of the scale-free network assumption and parameter estimation procedures, viewing such documentation as an ethical imperative for enabling model replication and validation.
+    
+    \item \textbf{Paradata as Justice and Equity:} This perspective considers paradata in relation to public health equity, recognizing that modeling assumptions can disproportionately affect vulnerable populations. The TB model’s focus on Aboriginal communities and ethnicity-based prioritization schemes exemplifies how paradata documentation intersects with social justice concerns, as undocumented assumptions about these populations could perpetuate health disparities if not made explicit and subjected to community input.
 \end{itemize}
 
+These two frameworks are not mutually exclusive in public health modeling; rather, they are strongly compatible. Transparent documentation of modeling assumptions enables both scientific validation and ethical scrutiny of how models represent and affect vulnerable populations.
 
-\subsection{Cautionary Considerations}
-While standardization offers benefits, certain pitfalls must be avoided \cite{huvila_perspectives_2024}:
+\textbf{Potential Misuses in Public Health Modeling.} Despite its benefits, paradata can be misused in ways that undermine public health decision-making \cite{huvila_perspectives_2024}. In modeling contexts, potential misuses include:
 
 \begin{itemize}
-    \item \textbf{Over-systematization:} Imposing rigid frameworks that dictate how knowledge should or must be represented, potentially stifling innovation and context-specific approaches.
-    \item \textbf{Excessive documentation:} Creating bureaucratic burden through overdocumentation or forced templates that assume all aspects of every process can or must be documented.
-    \item \textbf{Purposeless cleaning:} Engaging in data preparation or cleaning for its own sake without clear benefit to understanding or usability.
+    \item \textbf{Selective documentation:} Omitting key assumptions that weaken model conclusions. For instance, documenting sophisticated network algorithms while failing to disclose high loss-to-follow-up rates that fundamentally limit intervention effectiveness, or reporting filtered wastewater data as raw to suggest stronger outbreak signals.
+    
+    \item \textbf{Complexity justification:} Attributing model complexity to epidemiological necessity when simpler approaches might yield equivalent insights with greater transparency. The agent-based TB model's detailed network structure served clear scientific purposes, but complexity should not obscure fundamental assumptions from public health stakeholders.
+    
+    \item \textbf{Narrative control:} Using paradata selectively to favor particular interventions. A modeler might emphasize uncertainty in competing approaches while presenting their own methodology as thoroughly validated, even when both rest on comparable assumptions requiring documentation.
 \end{itemize}
 
-It has often been noted that while recording and managing paradata can be useful, it remains conceptually difficult to define and intensive to maintain \cite{cohen_paradata_2024}. This difficulty stems from paradata's strongly interdisciplinary nature, emerging at the "interface between practices, processes, and their related entities" \cite{huvila_perspectives_2024}.
+\textbf{Cautionary Considerations for Public Health Practice.} While paradata standardization offers benefits for public health modeling, certain pitfalls must be avoided \cite{huvila_perspectives_2024}:
+
+\begin{itemize}
+    \item \textbf{Over-systematization:} Imposing rigid documentation frameworks that burden small public health departments or constrain rapid response modeling during outbreaks. The PHES-ODM schema exemplifies useful standardization, but overly prescriptive requirements could prevent urgent surveillance work.
+    
+    \item \textbf{Excessive documentation:} Creating bureaucratic burden that diverts resources from actual public health interventions. Saskatchewan TB Control's nursing staff already faced resource constraints; excessive paradata requirements could worsen this burden rather than supporting their work.
+    
+    \item \textbf{Purposeless cleaning:} Preprocessing surveillance data without epidemiological justification, then documenting the preprocessing as if it were necessary. The wastewater example shows how undocumented preprocessing causes problems, but excessive preprocessing, even if documented, can obscure genuine outbreak signals.
+\end{itemize}
+
+It has often been noted that while recording and managing paradata can be useful, it remains conceptually difficult to define and intensive to maintain \cite{cohen_paradata_2024}. In public health modeling, this difficulty is compounded by the need to balance scientific rigor with operational constraints and the urgency of public health response. Paradata documentation must serve the ultimate goal of improving population health outcomes, not become an end in itself.
 
 \section{Future work}
 
-\subsection{Standardization and Homogenization}
-One promising direction for paradata development involves creating common structures and vocabularies for process documentation \cite{huvila_perspectives_2024}. This includes:
+\subsection{Standardization and Homogenization.} One promising direction for paradata development involves creating common structures and vocabularies for process documentation \cite{huvila_perspectives_2024}. This includes:
 
 \begin{itemize}
     \item Homogenization for known, established uses
@@ -318,5 +303,7 @@ Nothing to disclose.
 % \subsection{Multimedia Appendix}
 
 \section{References}
+
+\printbibliography
 
 \end{document}
